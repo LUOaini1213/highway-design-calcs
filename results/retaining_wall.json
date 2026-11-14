@@ -1,0 +1,57 @@
+{
+ "height_m": 5.0,
+ "top_width_m": 1.0,
+ "base_width_m": 2.5,
+ "gamma_wall": 23.0,
+ "gamma_soil": 19.0,
+ "phi_deg": 35.0,
+ "delta_deg": 17.5,
+ "surcharge_kPa": 10.0,
+ "base_friction": 0.4,
+ "Ka": 0.2461,
+ "h0_m": 0.526,
+ "Ea_kN": 70.76,
+ "Ex_kN": 67.49,
+ "Ey_kN": 21.28,
+ "arm_m": 1.812,
+ "W_kN": 201.25,
+ "V_kN": 222.53,
+ "M_res_kNm": 369.45,
+ "M_ovt_kNm": 122.26,
+ "sigma_min_kPa": 59.3,
+ "checks": [
+  {
+   "name": "抗滑动稳定系数 Kc",
+   "value": 1.319,
+   "relation": ">=",
+   "limit": 1.3,
+   "ok": true,
+   "basis": "假定值 (未能核到规范条文)"
+  },
+  {
+   "name": "抗倾覆稳定系数 K0",
+   "value": 3.022,
+   "relation": ">=",
+   "limit": 1.5,
+   "ok": true,
+   "basis": "假定值 (未能核到规范条文)"
+  },
+  {
+   "name": "基底合力偏心距 e (m)",
+   "value": 0.139,
+   "relation": "<=",
+   "limit": 0.417,
+   "ok": true,
+   "basis": "教材做法: 合力作用在基底中间三分之一内"
+  },
+  {
+   "name": "基底最大压应力 (kPa)",
+   "value": 118.7,
+   "relation": "<=",
+   "limit": 300.0,
+   "ok": true,
+   "basis": "假定的地基容许承载力"
+  }
+ ],
+ "all_ok": true
+}

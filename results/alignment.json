@@ -1,0 +1,349 @@
+{
+ "design_speed_kmh": 60,
+ "length_m": 3021.432,
+ "length_km": 3.02,
+ "end_label": "K3+021.432",
+ "roadbed_width_m": 10.0,
+ "lane_width_m": 3.5,
+ "lanes": 2,
+ "hard_shoulder_m": 0.75,
+ "earth_shoulder_m": 0.75,
+ "crown_slope_pct": 2.0,
+ "side_friction": 0.06,
+ "closure_error_mm": 0.03,
+ "curves": [
+  {
+   "no": 1,
+   "R": 500,
+   "Ls": 80,
+   "deflection_deg": 27.9651,
+   "direction": "左",
+   "T": 164.626,
+   "L": 324.041,
+   "E": 15.817,
+   "p": 0.533,
+   "q": 39.991,
+   "arc": 164.041,
+   "ZH": "K0+785.374",
+   "HY": "K0+865.374",
+   "QZ": "K0+947.394",
+   "YH": "K1+029.415",
+   "HZ": "K1+109.415",
+   "superelevation_pct": 2.0,
+   "se_length_required_m": 29.75,
+   "se_length_adopted_m": 55.0,
+   "se_rate_inverse": 323.5,
+   "widening_m": 0.0
+  },
+  {
+   "no": 2,
+   "R": 250,
+   "Ls": 70,
+   "deflection_deg": 55.0428,
+   "direction": "右",
+   "T": 165.663,
+   "L": 310.17,
+   "E": 32.821,
+   "p": 0.816,
+   "q": 34.977,
+   "arc": 170.17,
+   "ZH": "K1+877.363",
+   "HY": "K1+947.363",
+   "QZ": "K2+032.448",
+   "YH": "K2+117.533",
+   "HZ": "K2+187.533",
+   "superelevation_pct": 5.5,
+   "se_length_required_m": 55.78,
+   "se_length_adopted_m": 70.0,
+   "se_rate_inverse": 219.6,
+   "widening_m": 0.8
+  }
+ ],
+ "mid_tangents_m": [
+  767.948
+ ],
+ "grades_pct": [
+  1.371,
+  -1.757,
+  2.662,
+  -1.375,
+  0.942
+ ],
+ "grade_lengths_m": [
+  350.0,
+  700.0,
+  800.0,
+  800.0,
+  371.432
+ ],
+ "vertical_curves": [
+  {
+   "no": 1,
+   "station": "K0+350.000",
+   "kind": "凸形",
+   "R": 6000,
+   "omega_pct": -3.129,
+   "L": 187.71,
+   "T": 93.86,
+   "E": 0.734
+  },
+  {
+   "no": 2,
+   "station": "K1+050.000",
+   "kind": "凹形",
+   "R": 4000,
+   "omega_pct": 4.42,
+   "L": 176.79,
+   "T": 88.39,
+   "E": 0.977
+  },
+  {
+   "no": 3,
+   "station": "K1+850.000",
+   "kind": "凸形",
+   "R": 5000,
+   "omega_pct": -4.037,
+   "L": 201.87,
+   "T": 100.94,
+   "E": 1.019
+  },
+  {
+   "no": 4,
+   "station": "K2+650.000",
+   "kind": "凹形",
+   "R": 6000,
+   "omega_pct": 2.317,
+   "L": 139.04,
+   "T": 69.52,
+   "E": 0.403
+  }
+ ],
+ "max_resultant_gradient_pct": 5.67,
+ "checks": [
+  {
+   "name": "曲线1 圆曲线半径 (m)",
+   "value": 500,
+   "relation": ">=",
+   "limit": 200,
+   "ok": true,
+   "basis": "S1 表7.3.2 一般值"
+  },
+  {
+   "name": "曲线1 回旋线长度 (m)",
+   "value": 80,
+   "relation": ">=",
+   "limit": 50,
+   "ok": true,
+   "basis": "S1 第7.4.3条第3款附表"
+  },
+  {
+   "name": "曲线1 回旋线长度不小于超高过渡所需长度 (m)",
+   "value": 80,
+   "relation": ">=",
+   "limit": 29.75,
+   "ok": true,
+   "basis": "S1 第7.4.3条、条文说明式(7.3)"
+  },
+  {
+   "name": "曲线1 平曲线长度 (m)",
+   "value": 324.041,
+   "relation": ">=",
+   "limit": 300,
+   "ok": true,
+   "basis": "S1 表7.8.1 一般值"
+  },
+  {
+   "name": "曲线1 超高 (%)",
+   "value": 2.0,
+   "relation": "<=",
+   "limit": 8.0,
+   "ok": true,
+   "basis": "S1 表7.5.1"
+  },
+  {
+   "name": "曲线1 超高渐变率分母 (不缓于下限)",
+   "value": 323.5,
+   "relation": "<=",
+   "limit": 330,
+   "ok": true,
+   "basis": "S1 第7.5.6条"
+  },
+  {
+   "name": "曲线1 超高渐变率分母 (不陡于表列值)",
+   "value": 323.5,
+   "relation": ">=",
+   "limit": 175,
+   "ok": true,
+   "basis": "S1 表7.5.4 (绕中线旋转)"
+  },
+  {
+   "name": "曲线2 圆曲线半径 (m)",
+   "value": 250,
+   "relation": ">=",
+   "limit": 200,
+   "ok": true,
+   "basis": "S1 表7.3.2 一般值"
+  },
+  {
+   "name": "曲线2 回旋线长度 (m)",
+   "value": 70,
+   "relation": ">=",
+   "limit": 50,
+   "ok": true,
+   "basis": "S1 第7.4.3条第3款附表"
+  },
+  {
+   "name": "曲线2 回旋线长度不小于超高过渡所需长度 (m)",
+   "value": 70,
+   "relation": ">=",
+   "limit": 55.78,
+   "ok": true,
+   "basis": "S1 第7.4.3条、条文说明式(7.3)"
+  },
+  {
+   "name": "曲线2 平曲线长度 (m)",
+   "value": 310.17,
+   "relation": ">=",
+   "limit": 300,
+   "ok": true,
+   "basis": "S1 表7.8.1 一般值"
+  },
+  {
+   "name": "曲线2 超高 (%)",
+   "value": 5.5,
+   "relation": "<=",
+   "limit": 8.0,
+   "ok": true,
+   "basis": "S1 表7.5.1"
+  },
+  {
+   "name": "曲线2 超高渐变率分母 (不缓于下限)",
+   "value": 219.6,
+   "relation": "<=",
+   "limit": 330,
+   "ok": true,
+   "basis": "S1 第7.5.6条"
+  },
+  {
+   "name": "曲线2 超高渐变率分母 (不陡于表列值)",
+   "value": 219.6,
+   "relation": ">=",
+   "limit": 175,
+   "ok": true,
+   "basis": "S1 表7.5.4 (绕中线旋转)"
+  },
+  {
+   "name": "曲线1与曲线2间直线长度 (m)",
+   "value": 767.948,
+   "relation": ">=",
+   "limit": 120,
+   "ok": true,
+   "basis": "S1 第7.2.2条"
+  },
+  {
+   "name": "最大纵坡 (%)",
+   "value": 2.662,
+   "relation": "<=",
+   "limit": 6,
+   "ok": true,
+   "basis": "S1 表8.2.1"
+  },
+  {
+   "name": "最小纵坡 (%)",
+   "value": 0.942,
+   "relation": ">=",
+   "limit": 0.3,
+   "ok": true,
+   "basis": "S1 第8.2.3条"
+  },
+  {
+   "name": "最小坡长 (m, 按变坡点间距)",
+   "value": 350.0,
+   "relation": ">=",
+   "limit": 150,
+   "ok": true,
+   "basis": "S1 表8.3.1"
+  },
+  {
+   "name": "最大纵坡不超过坡长限制表的起算坡度 (%)",
+   "value": 2.662,
+   "relation": "<=",
+   "limit": 3,
+   "ok": true,
+   "basis": "S1 表8.3.2"
+  },
+  {
+   "name": "竖曲线1 半径 (m)",
+   "value": 6000,
+   "relation": ">=",
+   "limit": 2000,
+   "ok": true,
+   "basis": "S1 表8.6.1 一般值"
+  },
+  {
+   "name": "竖曲线1 长度 (m)",
+   "value": 187.71,
+   "relation": ">=",
+   "limit": 120,
+   "ok": true,
+   "basis": "S1 表8.6.1 一般值"
+  },
+  {
+   "name": "竖曲线2 半径 (m)",
+   "value": 4000,
+   "relation": ">=",
+   "limit": 1500,
+   "ok": true,
+   "basis": "S1 表8.6.1 一般值"
+  },
+  {
+   "name": "竖曲线2 长度 (m)",
+   "value": 176.79,
+   "relation": ">=",
+   "limit": 120,
+   "ok": true,
+   "basis": "S1 表8.6.1 一般值"
+  },
+  {
+   "name": "竖曲线3 半径 (m)",
+   "value": 5000,
+   "relation": ">=",
+   "limit": 2000,
+   "ok": true,
+   "basis": "S1 表8.6.1 一般值"
+  },
+  {
+   "name": "竖曲线3 长度 (m)",
+   "value": 201.87,
+   "relation": ">=",
+   "limit": 120,
+   "ok": true,
+   "basis": "S1 表8.6.1 一般值"
+  },
+  {
+   "name": "竖曲线4 半径 (m)",
+   "value": 6000,
+   "relation": ">=",
+   "limit": 1500,
+   "ok": true,
+   "basis": "S1 表8.6.1 一般值"
+  },
+  {
+   "name": "竖曲线4 长度 (m)",
+   "value": 139.04,
+   "relation": ">=",
+   "limit": 120,
+   "ok": true,
+   "basis": "S1 表8.6.1 一般值"
+  },
+  {
+   "name": "最大合成坡度 (%)",
+   "value": 5.67,
+   "relation": "<=",
+   "limit": 9.5,
+   "ok": true,
+   "basis": "S1 表8.5.1"
+  }
+ ],
+ "all_ok": true
+}

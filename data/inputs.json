@@ -1,0 +1,124 @@
+{
+ "_note": "Every value is wrapped as {v, basis}. S1/S2 are the sources listed in docs/sources.md; 'assumption' = not taken from a standard; 'design choice' = chosen by the designer and then checked.",
+ "alignment": {
+  "design_speed_kmh": {"v": 60, "basis": "S1 clause 2.2.3 item 4 (Class-2 collector-distributor highway)"},
+  "points": {"v": [[0, 0], [950, 0], [1920, 515], [2810, 60]], "basis": "assumption (invented start point, intersection points and end point)"},
+  "curves": {"v": [{"R": 500, "Ls": 80}, {"R": 250, "Ls": 70}], "basis": "design choice"},
+  "lane_width_m": {"v": 3.5, "basis": "S1 Table 6.2.1"},
+  "lanes": {"v": 2, "basis": "S1 Table 6.2.2"},
+  "hard_shoulder_m": {"v": 0.75, "basis": "S1 Table 6.4.1 (normal value)"},
+  "earth_shoulder_m": {"v": 0.75, "basis": "S1 Table 6.4.1 (normal value)"},
+  "crown_slope": {"v": 0.02, "basis": "assumption"},
+  "side_friction": {"v": 0.06, "basis": "assumption (used only to pick the superelevation rate)"},
+  "widening_m": {"v": [0.0, 0.8], "basis": "S1 clause 7.6.1 and Table 7.6.1 (type 3; no widening above 250 m radius)"},
+  "vpis": {"v": [[0, 105.2], [350, 110.0], [1050, 97.7], [1850, 119.0], [2650, 108.0], [3021.432, 111.5]], "basis": "design choice"},
+  "vertical_radii": {"v": [6000, 4000, 5000, 6000], "basis": "design choice"}
+ },
+ "limits": {
+  "R_min_normal": {"v": 200, "basis": "S1 Table 7.3.2"},
+  "Ls_min": {"v": 50, "basis": "S1 clause 7.4.3 item 3 (table of minimum spiral length)"},
+  "curve_len_normal": {"v": 300, "basis": "S1 Table 7.8.1"},
+  "e_max": {"v": 0.08, "basis": "S1 Table 7.5.1"},
+  "se_rate_max_inverse": {"v": 175, "basis": "S1 Table 7.5.4 (rotation about the centre line)"},
+  "se_rate_min_inverse": {"v": 330, "basis": "S1 clause 7.5.6"},
+  "tangent_same_factor": {"v": 6, "basis": "S1 clause 7.2.2"},
+  "tangent_reverse_factor": {"v": 2, "basis": "S1 clause 7.2.2"},
+  "grade_max_pct": {"v": 6, "basis": "S1 Table 8.2.1"},
+  "grade_min_pct": {"v": 0.3, "basis": "S1 clause 8.2.3"},
+  "grade_len_min": {"v": 150, "basis": "S1 Table 8.3.1"},
+  "critical_length_from_pct": {"v": 3, "basis": "S1 Table 8.3.2 (lowest gradient listed)"},
+  "crest_R_normal": {"v": 2000, "basis": "S1 Table 8.6.1"},
+  "sag_R_normal": {"v": 1500, "basis": "S1 Table 8.6.1"},
+  "vcurve_len_normal": {"v": 120, "basis": "S1 Table 8.6.1"},
+  "resultant_max_pct": {"v": 9.5, "basis": "S1 Table 8.5.1"}
+ },
+ "terrain": {
+  "z0": {"v": 100.0, "basis": "assumption (invented terrain)"},
+  "sx": {"v": 0.004, "basis": "assumption (invented terrain)"},
+  "sy": {"v": 0.012, "basis": "assumption (invented terrain)"},
+  "a1": {"v": 7.0, "basis": "assumption (invented terrain)"},
+  "l1": {"v": 230.0, "basis": "assumption (invented terrain)"},
+  "a2": {"v": 4.0, "basis": "assumption (invented terrain)"},
+  "l2": {"v": 160.0, "basis": "assumption (invented terrain)"},
+  "l3": {"v": 420.0, "basis": "assumption (invented terrain)"}
+ },
+ "earthwork": {
+  "station_interval_m": {"v": 20.0, "basis": "design choice"},
+  "fill_slope_m": {"v": 1.5, "basis": "assumption (1 vertical : m horizontal)"},
+  "cut_slope_m": {"v": 1.0, "basis": "assumption (1 vertical : m horizontal)"},
+  "fill_factor": {"v": 1.1, "basis": "assumption (cut volume needed per unit of compacted fill)"}
+ },
+ "pavement": {
+  "traffic": {
+   "design_life_years": {"v": 12, "basis": "S2 Table 3.0.2"},
+   "aadtt": {"v": 1500, "basis": "assumption (invented traffic, both directions, first year)"},
+   "ddf": {"v": 0.55, "basis": "S2 clause A.2.4 (within the stated range)"},
+   "ldf": {"v": 1.0, "basis": "S2 Table A.2.5"},
+   "growth": {"v": 0.05, "basis": "assumption"},
+   "class_bounds_million": {"v": [4.0, 8.0, 19.0, 50.0], "basis": "S2 Table 3.0.4"},
+   "c1": {"v": {"asphalt": {"tandem": 2.1, "tridem": 3.2}, "stabilized": {"tandem": 2.6, "tridem": 3.8}, "subgrade": {"tandem": 4.2, "tridem": 8.7}}, "basis": "S2 Table A.3.1-1"},
+   "fleet": {"v": [
+     {"name": "两轴客车", "share": 0.25, "axles": [{"load_kN": 40, "tyres": "single", "group": "single"}, {"load_kN": 80, "tyres": "dual", "group": "single"}]},
+     {"name": "两轴货车", "share": 0.45, "axles": [{"load_kN": 35, "tyres": "single", "group": "single"}, {"load_kN": 90, "tyres": "dual", "group": "single"}]},
+     {"name": "三轴货车", "share": 0.20, "axles": [{"load_kN": 50, "tyres": "single", "group": "single"}, {"load_kN": 85, "tyres": "dual", "group": "tandem"}]},
+     {"name": "六轴半挂车", "share": 0.10, "axles": [{"load_kN": 55, "tyres": "single", "group": "single"}, {"load_kN": 90, "tyres": "dual", "group": "tandem"}, {"load_kN": 80, "tyres": "dual", "group": "tridem"}]}
+    ], "basis": "assumption (invented fleet and axle loads; factors by S2 equation A.3.1-3)"}
+  },
+  "structure": {
+   "load": {"v": {"axle_kN": 100, "p": 0.7, "delta": 106.5, "spacing": 319.5}, "basis": "S2 Table 3.0.3 (delta = half the equivalent diameter)"},
+   "layers": {"v": [
+     {"name": "AC-13 上面层", "kind": "asphalt", "h": 40, "E": 10000, "nu": 0.25, "R0": 2.5, "sublayer_max": 20},
+     {"name": "AC-20 下面层", "kind": "asphalt", "h": 60, "E": 11000, "nu": 0.25, "R0": 3.0, "sublayer_max": 25},
+     {"name": "水泥稳定碎石基层", "kind": "stabilized", "h": 200, "E": 20000, "nu": 0.25, "Rs": 1.6},
+     {"name": "级配碎石底基层", "kind": "granular", "h": 180, "E": 250, "nu": 0.35}
+    ], "basis": "design choice; moduli within S2 Tables 5.5.11, 5.4.5 and 5.3.8, Poisson ratios S2 Table 5.6.1, sub-layer limits S2 clause B.3.1; rut-test deformations R0 are assumptions"},
+   "stabilized_modulus_factor": {"v": 0.5, "basis": "S2 clause 5.4.6"},
+   "subgrade_E": {"v": 50, "basis": "assumption"},
+   "subgrade_nu": {"v": 0.4, "basis": "S2 Table 5.6.1"}
+  },
+  "criteria": {
+   "beta": {"v": 1.04, "basis": "S2 Table 3.0.1"},
+   "ka": {"v": 1.0, "basis": "S2 Table B.1.1 (site assumed outside seasonal frost areas)"},
+   "kT_ref": {"v": 1.41, "basis": "S2 Table G.1.2, row for Wuhan (assumption: the invented site has a similar climate)"},
+   "T_ref_equiv": {"v": 23.3, "basis": "S2 Table G.1.2, row for Wuhan (same assumption)"},
+   "stabilized_fatigue": {"v": {"a": 13.24, "b": 12.52, "c1": 14.0, "c2": -0.0076, "c3": -1.47}, "basis": "S2 Tables B.2.1-1 and B.2.1-2 (stabilized granular material, new pavement)"},
+   "rut_test_h0": {"v": 50, "basis": "S2 clause B.3.4"},
+   "rut_allowable": {"v": 20, "basis": "S2 Table 3.0.6-1"},
+   "subgrade_E_min": {"v": 40, "basis": "S2 Table 5.2.2"}
+  }
+ },
+ "retaining_wall": {
+  "height": {"v": 5.0, "basis": "design choice"},
+  "top_width": {"v": 1.0, "basis": "design choice"},
+  "base_width": {"v": 2.5, "basis": "design choice"},
+  "gamma_wall": {"v": 23.0, "basis": "assumption"},
+  "gamma_soil": {"v": 19.0, "basis": "assumption"},
+  "phi_deg": {"v": 35.0, "basis": "assumption"},
+  "delta_deg": {"v": 17.5, "basis": "assumption (half of the friction angle)"},
+  "surcharge_kPa": {"v": 10.0, "basis": "assumption"},
+  "base_friction": {"v": 0.4, "basis": "assumption"},
+  "bearing_allowable_kPa": {"v": 300.0, "basis": "assumption"},
+  "Kc_min": {"v": 1.3, "basis": "assumption (not verified against a standard)"},
+  "K0_min": {"v": 1.5, "basis": "assumption (not verified against a standard)"}
+ },
+ "culvert": {
+  "station_m": {"v": 1100.0, "basis": "design choice (low point of the invented ground)"},
+  "return_period_years": {"v": 50, "basis": "S1 Table 8.1.2 (design flood frequency of the highway)"},
+  "catchment_km2": {"v": 0.85, "basis": "assumption"},
+  "flow_length_m": {"v": 1600.0, "basis": "assumption"},
+  "catchment_slope": {"v": 0.03, "basis": "assumption"},
+  "runoff_coefficient": {"v": 0.55, "basis": "assumption"},
+  "idf_A": {"v": 1500.0, "basis": "assumption (invented rainfall curve for the design return period)"},
+  "idf_b": {"v": 12.0, "basis": "assumption"},
+  "idf_n": {"v": 0.75, "basis": "assumption"},
+  "box_width": {"v": 3.0, "basis": "design choice"},
+  "box_height": {"v": 2.5, "basis": "design choice"},
+  "barrel_slope": {"v": 0.01, "basis": "design choice"},
+  "manning_n": {"v": 0.015, "basis": "assumption"},
+  "entrance_loss": {"v": 0.5, "basis": "assumption"},
+  "hw_over_D_max": {"v": 1.2, "basis": "assumption"},
+  "clearance_ratio_min": {"v": 0.25, "basis": "assumption"},
+  "velocity_max": {"v": 6.0, "basis": "assumption"},
+  "freeboard_m": {"v": 0.5, "basis": "S1 clause 8.1.2 item 3"}
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "design_life_years": 12,
+ "aadtt": 1500,
+ "ddf": 0.55,
+ "ldf": 1.0,
+ "growth_pct": 5.0,
+ "design_axle_kN": 100,
+ "cumulative_trucks_million": 4.793,
+ "load_class": "medium",
+ "load_class_zh": "中等",
+ "fleet": [
+  {
+   "name": "两轴客车",
+   "share_pct": 25.0,
+   "ealf_b4": 0.525
+  },
+  {
+   "name": "两轴货车",
+   "share_pct": 45.0,
+   "ealf_b4": 0.724
+  },
+  {
+   "name": "三轴货车",
+   "share_pct": 20.0,
+   "ealf_b4": 1.377
+  },
+  {
+   "name": "六轴半挂车",
+   "share_pct": 10.0,
+   "ealf_b4": 3.1
+  }
+ ],
+ "N1_asphalt": 859.9,
+ "Ne_asphalt_million": 4.996,
+ "N1_stabilized": 229.6,
+ "Ne_stabilized_million": 1.334,
+ "N1_subgrade": 1094.3,
+ "Ne_subgrade_million": 6.357,
+ "layers": [
+  {
+   "name": "AC-13 上面层",
+   "h_mm": 40,
+   "E_MPa": 10000,
+   "nu": 0.25
+  },
+  {
+   "name": "AC-20 下面层",
+   "h_mm": 60,
+   "E_MPa": 11000,
+   "nu": 0.25
+  },
+  {
+   "name": "水泥稳定碎石基层",
+   "h_mm": 200,
+   "E_MPa": 20000,
+   "nu": 0.25
+  },
+  {
+   "name": "级配碎石底基层",
+   "h_mm": 180,
+   "E_MPa": 250,
+   "nu": 0.35
+  }
+ ],
+ "total_thickness_mm": 480,
+ "stabilized_modulus_factor": 0.5,
+ "subgrade_E_MPa": 50,
+ "subgrade_E_min_MPa": 40,
+ "subgrade_modulus_ok": true,
+ "sigma_t_by_point_MPa": {
+  "A": 0.597,
+  "B": 0.6211,
+  "D": 0.622,
+  "C": 0.6222
+ },
+ "sigma_t_MPa": 0.6222,
+ "Rs_MPa": 1.6,
+ "lam_E": 5.725,
+ "lam_h": 0.2632,
+ "kT_ref": 1.41,
+ "kT2": 1.781,
+ "kc": -0.038,
+ "beta": 1.04,
+ "Nf2_million": 30.855,
+ "fatigue_ratio": 23.13,
+ "fatigue_ok": true,
+ "T_pef": 24.9,
+ "sublayers": [
+  {
+   "layer": "AC-13 上面层",
+   "h_mm": 20.0,
+   "z_mm": 15.0,
+   "p_MPa": 0.7,
+   "kR": 2.466,
+   "rut_mm": 0.607
+  },
+  {
+   "layer": "AC-13 上面层",
+   "h_mm": 20.0,
+   "z_mm": 30.0,
+   "p_MPa": 0.6933,
+   "kR": 6.661,
+   "rut_mm": 1.61
+  },
+  {
+   "layer": "AC-20 下面层",
+   "h_mm": 20.0,
+   "z_mm": 50.0,
+   "p_MPa": 0.6619,
+   "kR": 7.742,
+   "rut_mm": 2.067
+  },
+  {
+   "layer": "AC-20 下面层",
+   "h_mm": 20.0,
+   "z_mm": 70.0,
+   "p_MPa": 0.602,
+   "kR": 6.738,
+   "rut_mm": 1.516
+  },
+  {
+   "layer": "AC-20 下面层",
+   "h_mm": 20.0,
+   "z_mm": 90.0,
+   "p_MPa": 0.5236,
+   "kR": 5.209,
+   "rut_mm": 0.912
+  }
+ ],
+ "rut_total_mm": 6.71,
+ "rut_allowable_mm": 20,
+ "rut_ok": true,
+ "all_ok": true
+}

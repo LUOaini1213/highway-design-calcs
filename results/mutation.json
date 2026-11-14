@@ -1,0 +1,22 @@
+{
+ "first_run": {
+  "total": 60,
+  "killed": 55,
+  "survived": 5,
+  "survivors": [
+   "L04 interface displacement not matched",
+   "R02 rotation width without shoulder",
+   "R03 widening on the outside",
+   "R05 same-direction tangent rule used for reverse curves",
+   "R06 crest and sag limits swapped"
+  ],
+  "tests_collected": 80
+ },
+ "final": {
+  "total": 60,
+  "killed": 60,
+  "survived": 0,
+  "survivors": [],
+  "tests_collected": 82
+ }
+}

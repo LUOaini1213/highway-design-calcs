@@ -1,0 +1,58 @@
+{
+ "station": "K1+100.000",
+ "return_period_years": 50,
+ "catchment_km2": 0.85,
+ "flow_length_m": 1600.0,
+ "catchment_slope": 0.03,
+ "runoff_coefficient": 0.55,
+ "tc_min": 22.1,
+ "intensity_mm_h": 106.4,
+ "Q_m3s": 13.82,
+ "box_width_m": 3.0,
+ "box_height_m": 2.5,
+ "barrel_slope_pct": 1.0,
+ "manning_n": 0.015,
+ "hk_m": 1.293,
+ "vk_ms": 3.56,
+ "h0_m": 0.979,
+ "v0_ms": 4.7,
+ "slope_kind": "陡坡 (正常水深小于临界水深)",
+ "headwater_m": 2.263,
+ "invert_elev_m": 94.24,
+ "road_elev_m": 99.22,
+ "checks": [
+  {
+   "name": "涵前水深与净高之比 (进口不淹没)",
+   "value": 0.905,
+   "relation": "<=",
+   "limit": 1.2,
+   "ok": true,
+   "basis": "假定值"
+  },
+  {
+   "name": "洞内水面以上净空 (m)",
+   "value": 1.207,
+   "relation": ">=",
+   "limit": 0.625,
+   "ok": true,
+   "basis": "假定值 (取净高的一个比例)"
+  },
+  {
+   "name": "洞内最大流速 (m/s)",
+   "value": 4.7,
+   "relation": "<=",
+   "limit": 6.0,
+   "ok": true,
+   "basis": "假定值"
+  },
+  {
+   "name": "路基设计高程高出涵前水位 (m)",
+   "value": 2.71,
+   "relation": ">=",
+   "limit": 0.5,
+   "ok": true,
+   "basis": "S1 第8.1.2条第3款"
+  }
+ ],
+ "all_ok": true
+}

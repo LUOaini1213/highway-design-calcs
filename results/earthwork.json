@@ -1,0 +1,25 @@
+{
+ "stations": 163,
+ "station_interval_m": 20.0,
+ "formation_width_m": 10.0,
+ "fill_slope_m": 1.5,
+ "cut_slope_m": 1.0,
+ "fill_factor": 1.1,
+ "fill_volume_m3": 52463.0,
+ "cut_volume_m3": 51367.0,
+ "net_cut_minus_fill_m3": -1095.0,
+ "mass_final_m3": 6342.0,
+ "mass_final_kind": "借方 (填缺)",
+ "mass_max_m3": 9792.0,
+ "mass_max_station": "K0+660.000",
+ "mass_min_m3": -42938.0,
+ "mass_min_station": "K1+480.000",
+ "balance_points": [
+  "K0+130.868",
+  "K0+928.960"
+ ],
+ "max_fill_height_m": 5.69,
+ "max_fill_station": "K1+200.000",
+ "max_cut_depth_m": 4.5,
+ "max_cut_station": "K1+740.000"
+}
