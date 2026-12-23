@@ -10,6 +10,7 @@
   "earth_shoulder_m": {"v": 0.75, "basis": "S1 Table 6.4.1 (normal value)"},
   "crown_slope": {"v": 0.02, "basis": "assumption"},
   "side_friction": {"v": 0.06, "basis": "assumption (used only to pick the superelevation rate)"},
+  "superelevation_reference_pct": {"v": [4, 6], "basis": "S1 commentary Table 7.1 (designers' reference; 60 km/h, 8% maximum; R = 500 m and 250 m); printed for comparison, not used in the design"},
   "widening_m": {"v": [0.0, 0.8], "basis": "S1 clause 7.6.1 and Table 7.6.1 (type 3; no widening above 250 m radius)"},
   "vpis": {"v": [[0, 105.2], [350, 110.0], [1050, 97.7], [1850, 119.0], [2650, 108.0], [3021.432, 111.5]], "basis": "design choice"},
   "vertical_radii": {"v": [6000, 4000, 5000, 6000], "basis": "design choice"}
@@ -30,7 +31,8 @@
   "crest_R_normal": {"v": 2000, "basis": "S1 Table 8.6.1"},
   "sag_R_normal": {"v": 1500, "basis": "S1 Table 8.6.1"},
   "vcurve_len_normal": {"v": 120, "basis": "S1 Table 8.6.1"},
-  "resultant_max_pct": {"v": 9.5, "basis": "S1 Table 8.5.1"}
+  "resultant_max_pct": {"v": 9.5, "basis": "S1 Table 8.5.1"},
+  "resultant_min_pct": {"v": 0.5, "basis": "S1 clause 8.5.3"}
  },
  "terrain": {
   "z0": {"v": 100.0, "basis": "assumption (invented terrain)"},
@@ -102,7 +104,7 @@
   "K0_min": {"v": 1.5, "basis": "assumption (not verified against a standard)"}
  },
  "culvert": {
-  "station_m": {"v": 1100.0, "basis": "design choice (low point of the invented ground)"},
+  "station_m": {"v": 1063.0, "basis": "design choice (low point of the invented ground along the centre line, to the metre)"},
   "return_period_years": {"v": 50, "basis": "S1 Table 8.1.2 (design flood frequency of the highway)"},
   "catchment_km2": {"v": 0.85, "basis": "assumption"},
   "flow_length_m": {"v": 1600.0, "basis": "assumption"},
@@ -119,6 +121,7 @@
   "hw_over_D_max": {"v": 1.2, "basis": "assumption"},
   "clearance_ratio_min": {"v": 0.25, "basis": "assumption"},
   "velocity_max": {"v": 6.0, "basis": "assumption"},
-  "freeboard_m": {"v": 0.5, "basis": "S1 clause 8.1.2 item 3"}
+  "freeboard_m": {"v": 0.5, "basis": "S1 clause 8.1.2 item 3"},
+  "freeboard_reach_m": {"v": 100.0, "basis": "assumption (length each side of the culvert searched for the lowest roadbed edge)"}
  }
 }

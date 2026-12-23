@@ -1,5 +1,5 @@
 {
- "station": "K1+100.000",
+ "station": "K1+063.000",
  "return_period_years": 50,
  "catchment_km2": 0.85,
  "flow_length_m": 1600.0,
@@ -18,8 +18,11 @@
  "v0_ms": 4.7,
  "slope_kind": "陡坡 (正常水深小于临界水深)",
  "headwater_m": 2.263,
- "invert_elev_m": 94.24,
- "road_elev_m": 99.22,
+ "invert_elev_m": 94.1,
+ "road_elev_m": 98.76,
+ "lowest_edge_elev_m": 98.54,
+ "lowest_edge_station": "K1+032.000",
+ "freeboard_reach_m": 100.0,
  "checks": [
   {
    "name": "涵前水深与净高之比 (进口不淹没)",
@@ -46,8 +49,8 @@
    "basis": "假定值"
   },
   {
-   "name": "路基设计高程高出涵前水位 (m)",
-   "value": 2.71,
+   "name": "涵洞附近路基边缘最低点高出涵前水位 (m)",
+   "value": 2.17,
    "relation": ">=",
    "limit": 0.5,
    "ok": true,

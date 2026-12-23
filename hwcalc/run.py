@@ -46,6 +46,7 @@ def build_alignment(inp):
             "arc": R(c["arc"]),
             **{k: kp(c[k]) for k in KEYS},
             "superelevation_pct": R(e * 100, 1),
+            "superelevation_reference_pct": a["superelevation_reference_pct"][i],
             "se_length_required_m": R(tl["L_required"], 2),
             "se_length_adopted_m": R(tl["L_adopted"], 1),
             "se_rate_inverse": R(tl["rate_inverse"], 1), "widening_m": w})
@@ -98,6 +99,12 @@ def build_alignment(inp):
         for s in np.arange(0, hz.length, 5.0))
     checks.append(check("最大合成坡度 (%)", R(resultant * 100, 2), "<=", lim["resultant_max_pct"],
                         "S1 表8.5.1"))
+    # flattest point of either lane: the outer lane passes through 0 % in the superelevation transition
+    flattest, s_flat = min(
+        (math.hypot(vt.grade(s), slope), float(s)) for s in np.arange(0, hz.length, 1.0)
+        for slope in cross_state(hz, s, es, a["widening_m"], lse, a["crown_slope"])[:2])
+    checks.append(check("最小合成坡度 (%)", R(flattest * 100, 2), ">=", lim["resultant_min_pct"],
+                        "S1 第8.5.3条 (小于该值处须做排水处理)"))
     xe, ye, _, _ = hz.at(hz.length)
     res = {
         "design_speed_kmh": V, "length_m": R(hz.length), "length_km": R(hz.length / 1000, 2),
@@ -111,7 +118,9 @@ def build_alignment(inp):
         "curves": curves, "mid_tangents_m": [R(t) for t in mid_tangents],
         "grades_pct": [R(g) for g in grades], "grade_lengths_m": [R(x) for x in glen],
         "vertical_curves": vcurves, "max_resultant_gradient_pct": R(resultant * 100, 2),
-        "checks": checks, "all_ok": all(c["ok"] for c in checks)}
+        "min_resultant_gradient_pct": R(flattest * 100, 2), "min_resultant_station": kp(s_flat),
+        "checks": checks, "checks_total": len(checks), "checks_met": sum(c["ok"] for c in checks),
+        "all_ok": all(c["ok"] for c in checks)}
     return hz, vt, es, lse, res
 
 
@@ -281,19 +290,34 @@ def build_wall(inp):
             "all_ok": all(c["ok"] for c in checks)}
 
 
-def build_culvert(inp, hz, vt):
+def lowest_edge(inp, hz, vt, es, lse, s, reach):
+    """(elevation, chainage) of the lowest roadbed edge within `reach` metres of chainage s,
+    with the lane cross slope carried to the edge."""
+    a = inp["alignment"]
+    half = a["lanes"] * a["lane_width_m"] / 2 + a["hard_shoulder_m"] + a["earth_shoulder_m"]
+
+    def edge(t):
+        _, inner, w, _ = cross_state(hz, t, es, a["widening_m"], lse, a["crown_slope"])
+        return vt.elevation(t) - (half + w) * inner
+
+    return min((edge(t), float(t)) for t in np.arange(max(s - reach, 0.0),
+                                                      min(s + reach, hz.length) + 0.5, 1.0))
+
+
+def build_culvert(inp, hz, vt, es, lse):
     c = inp["culvert"]
     d = culvert.design(c)
     s = c["station_m"]
     x, y, _, _ = hz.at(s)
     invert = float(terrain(x, y, inp["terrain"]))
     road = vt.elevation(s)
+    edge, s_edge = lowest_edge(inp, hz, vt, es, lse, s, c["freeboard_reach_m"])
     checks = [
         check("涵前水深与净高之比 (进口不淹没)", R(d["hw_over_D"]), "<=", c["hw_over_D_max"], "假定值"),
         check("洞内水面以上净空 (m)", R(d["clearance"]), ">=",
               R(c["box_height"] * c["clearance_ratio_min"]), "假定值 (取净高的一个比例)"),
         check("洞内最大流速 (m/s)", R(d["v_max"], 2), "<=", c["velocity_max"], "假定值"),
-        check("路基设计高程高出涵前水位 (m)", R(road - invert - d["headwater"], 2), ">=",
+        check("涵洞附近路基边缘最低点高出涵前水位 (m)", R(edge - invert - d["headwater"], 2), ">=",
               c["freeboard_m"], "S1 第8.1.2条第3款"),
     ]
     return {"station": kp(s), "return_period_years": c["return_period_years"],
@@ -306,7 +330,9 @@ def build_culvert(inp, hz, vt):
             "hk_m": R(d["hk"]), "vk_ms": R(d["vk"], 2), "h0_m": R(d["h0"]), "v0_ms": R(d["v0"], 2),
             "slope_kind": "陡坡 (正常水深小于临界水深)" if d["steep_slope"] else "缓坡",
             "headwater_m": R(d["headwater"]), "invert_elev_m": R(invert, 2),
-            "road_elev_m": R(road, 2), "checks": checks,
+            "road_elev_m": R(road, 2), "lowest_edge_elev_m": R(edge, 2),
+            "lowest_edge_station": kp(s_edge), "freeboard_reach_m": c["freeboard_reach_m"],
+            "checks": checks,
             "all_ok": all(k["ok"] for k in checks)}
 
 
@@ -316,7 +342,7 @@ def compute(inp=None, write=False):
     hz, vt, es, lse, al = build_alignment(inp)
     res = {"alignment": al, "earthwork": build_tables(inp, hz, vt, es, lse, write=write),
            "pavement": build_pavement(inp), "retaining_wall": build_wall(inp),
-           "culvert": build_culvert(inp, hz, vt)}
+           "culvert": build_culvert(inp, hz, vt, es, lse)}
     return hz, res
 
 

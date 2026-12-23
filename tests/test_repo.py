@@ -38,6 +38,16 @@ def test_chainage_table_matches_alignment(computed):
 
 
 @pytest.mark.golden
+@pytest.mark.parametrize("name", ["chainage_table.csv", "earthwork_table.csv"])
+def test_csv_tables_are_current(tmp_path, monkeypatch, name):
+    from hwcalc import run
+
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    run.compute(write=True)
+    assert (RESULTS / name).read_text(encoding="utf-8") == (tmp_path / name).read_text(encoding="utf-8")
+
+
+@pytest.mark.golden
 def test_dxf_reads_back(computed):
     import ezdxf
 
@@ -98,8 +108,10 @@ def test_requirements_are_pinned_and_licence_is_mit():
 
 
 def test_no_absolute_local_paths_in_tracked_text():
-    bad = re.compile(r"[A-Za-z]:[\\/](?:Users|Documents)|/Users/|/home/[a-z]")
+    bad = re.compile(r"[A-Za-z]:[\\/]+(?:Users|Documents)|[\\/]Users[\\/]|/home/[a-z]")
+    for sample in ("C:" + "\\Users\\x", "C:" + "\\\\Users\\\\x", "/c" + "/Users/x", "/home" + "/x"):
+        assert bad.search(sample), sample
     skip = {".venv", ".git", "__pycache__", ".pytest_cache"}
     for p in ROOT.rglob("*"):
-        if p.is_file() and p.name != "test_repo.py" and not (set(p.parts) & skip) and p.suffix in {".py", ".md", ".json", ".csv", ".yml", ".txt", ".toml", ".ini"}:
+        if p.is_file() and p.name != "test_repo.py" and not (set(p.parts) & skip) and p.suffix in {".py", ".md", ".json", ".csv", ".yml", ".txt", ".toml", ".ini", ".dxf"}:
             assert not bad.search(p.read_text(encoding="utf-8")), p.name

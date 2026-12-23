@@ -42,6 +42,15 @@ DISCLAIMER = ("**声明：本仓库是在虚构地形上做的个人学习项目
               "不是经签章的设计文件，也不构成任何工程建议。**")
 
 
+def alignment_verdict(a):
+    text = f"规范限值验算 {fmt(a['checks_total'])} 项，满足 {fmt(a['checks_met'])} 项"
+    for c in a["checks"]:
+        if not c["ok"]:
+            text += (f"，不满足：{c['name'].replace(' (%)', '')} {fmt(c['value'])}%"
+                     f"（要求 {'≥' if c['relation'] == '>=' else '≤'} {fmt(c['limit'])}%）")
+    return text
+
+
 def headline(r):
     a, e, p, w, c = (r["alignment"], r["earthwork"], r["pavement"], r["retaining_wall"],
                      r["culvert"])
@@ -49,7 +58,7 @@ def headline(r):
     return table(["部分", "主要结果", "结果文件"], [
         ["路线", f"设计速度 {fmt(a['design_speed_kmh'])} km/h，全长 {fmt(a['length_m'])} m，"
                f"平曲线半径 {fmt(a['curves'][0]['R'])} m 和 {fmt(a['curves'][1]['R'])} m，"
-               f"最大纵坡 {fmt(g_max)}%，规范限值验算{fmt(a['all_ok'])}",
+               f"最大纵坡 {fmt(g_max)}%；{alignment_verdict(a)}",
          "`results/alignment.json`"],
         ["土石方", f"填方 {fmt(e['fill_volume_m3'])} m³，挖方 {fmt(e['cut_volume_m3'])} m³，"
                 f"终点累计{e['mass_final_kind']} {fmt(e['mass_final_m3'])} m³",
@@ -79,7 +88,9 @@ def mutation_text(r):
             f"首次运行植入 {fmt(f['total'])} 个错误，杀死 {fmt(f['killed'])} 个、"
             f"存活 {fmt(f['survived'])} 个；最终运行植入 {fmt(l['total'])} 个错误，"
             f"杀死 {fmt(l['killed'])} 个、存活 {fmt(l['survived'])} 个。"
-            f"最终运行时测试套件共 {fmt(l['tests_collected'])} 个测试。"
+            f"首次存活的错误里有一个（`L04`）是等价变异，最终运行前换成了另一处真实错误；"
+            f"其余由后来补充的测试发现。"
+            f"最终运行时参与的测试（不含结果文件比对类）共 {fmt(l['tests_collected'])} 个。"
             f"记录见 `results/mutation.json`。")
 
 
@@ -91,13 +102,13 @@ def readme(r):
 
 二级公路设计计算练习：在虚构地形上的一段约 {fmt(a['length_km'])} km 双车道二级公路，按公路行业标准的公开文本做路线、土石方、沥青路面、重力式挡土墙和涵洞的计算，并由结果文件自动生成初步设计计算摘要。
 
-**English summary.** A personal learning project: worked design calculations for a hypothetical two-lane Class-II highway section of about {fmt(a['length_km'])} km on invented terrain. It covers horizontal and vertical alignment with code-limit checks, DXF export, earthwork by the average-end-area method with a mass-haul summary, asphalt pavement loading and structural verification, a gravity retaining wall and a box culvert. Limit values come only from the two officially published English editions listed in `docs/sources.md`; everything else is labelled as an assumption. It is not a real project, not a stamped design and not engineering advice.
+**English summary.** A personal learning project: worked design calculations for a hypothetical two-lane Class-II highway section of about {fmt(a['length_km'])} km on invented terrain. It covers horizontal and vertical alignment with code-limit checks, DXF export, earthwork by the average-end-area method with a mass-haul summary, asphalt pavement loading and structural verification, a gravity retaining wall and a box culvert. Limit values come only from the two officially published English editions listed in `docs/sources.md`; everything else is labelled as an assumption. {fmt(a['checks_met'])} of the {fmt(a['checks_total'])} alignment checks are met; the minimum resultant gradient is {fmt(a['min_resultant_gradient_pct'])}% at {a['min_resultant_station']} against the 0.5% of the geometric design standard, so drainage there still has to be designed. It is not a real project, not a stamped design and not engineering advice.
 
 ## 主要结果
 
 {headline(r)}
 
-完整的计算摘要见 `docs/design_note.md`；逐桩表见 `results/chainage_table.csv` 和 `results/earthwork_table.csv`；路线平面图见 `results/alignment.dxf`（由 `ezdxf` 生成，可用 AutoCAD 打开）。
+完整的计算摘要见 `docs/design_note.md`；逐桩表见 `results/chainage_table.csv` 和 `results/earthwork_table.csv`；路线平面图见 `results/alignment.dxf`（由 `ezdxf` 生成，测试中用 `ezdxf` 读回校验）。
 
 ## 依据与诚实边界
 
@@ -127,8 +138,9 @@ python -m venv .venv
 ## 局限
 
 - 地形、交通量、车型轴载、土性、汇水面积和暴雨强度全部是虚构或假定的。
-- 设计高程取在中线，土石方断面按水平路基面计算，没有计入路拱、超高、边沟和路面结构层厚度。
-- 超高值由假定的横向力系数反算，超高过渡按绕中线旋转计算；没有做视距包络、平纵组合和运行速度检验。
+- 最小合成坡度 {fmt(a['min_resultant_gradient_pct'])}% 出现在 {a['min_resultant_station']}：曲线 2 超高过渡段外侧车道横坡过零处紧靠凸形竖曲线的坡顶，小于 `JTG D20-2017` 第 8.5.3 条的 0.5%。该条的用词是最小合成坡度“不宜”小于这个值，小于时必须采取有效的排水措施；该处需要调整纵断面或做专门排水设计，本仓库没有做。
+- 设计高程取在中线（`JTG D20-2017` 第 8.1.1 条规定新建二级公路宜用路基边缘高程），土石方断面按水平路基面计算，没有计入路拱、超高、边沟和路面结构层厚度。
+- 超高值由假定的横向力系数反算，两条曲线取 {fmt(a['curves'][0]['superelevation_pct'])}% 和 {fmt(a['curves'][1]['superelevation_pct'])}%，低于 `JTG D20-2017` 条文说明 `Table 7.1` 给设计人员参考的 {fmt(a['curves'][0]['superelevation_reference_pct'])}% 和 {fmt(a['curves'][1]['superelevation_reference_pct'])}%。超高过渡按绕中线旋转计算，而第 7.5.5 条建议新建公路在超高大于路拱坡度时绕内侧边缘旋转。没有做视距包络、平纵组合和运行速度检验。
 - 路面只做了该结构组合要求的两项验算（无机结合料稳定层疲劳开裂、沥青混合料层永久变形）；车辙试验变形量是假定值；没有做季节性冰冻地区的验算和路表弯沉验收值计算。
 - 挡土墙没有做墙身截面强度、地震和浸水工况验算；涵洞没有做结构计算、出口消能和冲刷验算。
 
@@ -145,8 +157,8 @@ def design_note(r):
                     "外距 (m)", "直缓点", "缓圆点", "曲中点", "圆缓点", "缓直点"],
                    [[k["no"], k["direction"], k["R"], k["Ls"], k["deflection_deg"], k["T"], k["L"],
                      k["E"], k["ZH"], k["HY"], k["QZ"], k["YH"], k["HZ"]] for k in a["curves"]])
-    se = table(["曲线", "超高 (%)", "超高过渡所需长度 (m)", "采用长度 (m)", "渐变率分母", "加宽 (m)"],
-               [[k["no"], k["superelevation_pct"], k["se_length_required_m"],
+    se = table(["曲线", "超高 (%)", "S1 参考超高 (%)", "超高过渡所需长度 (m)", "采用长度 (m)", "渐变率分母", "加宽 (m)"],
+               [[k["no"], k["superelevation_pct"], k["superelevation_reference_pct"], k["se_length_required_m"],
                  k["se_length_adopted_m"], k["se_rate_inverse"], k["widening_m"]]
                 for k in a["curves"]])
     vc = table(["竖曲线", "变坡点桩号", "类型", "半径 (m)", "坡差 (%)", "曲线长 (m)", "切线长 (m)",
@@ -185,13 +197,13 @@ def design_note(r):
 
 {curves}
 
-超高与加宽（超高过渡绕中线旋转，线性渐变；加宽设在曲线内侧，在回旋线全长内线性过渡）：
+超高与加宽（超高过渡绕中线旋转，线性渐变；加宽设在曲线内侧，在回旋线全长内线性过渡；参考超高取自 S1 条文说明 `Table 7.1`，只作对照）：
 
 {se}
 
 ## 三、纵断面
 
-各坡段纵坡依次为 {grades}，坡长（变坡点间距）依次为 {glens} m。最大合成坡度 {fmt(a['max_resultant_gradient_pct'])}%。
+各坡段纵坡依次为 {grades}，坡长（变坡点间距）依次为 {glens} m。最大合成坡度 {fmt(a['max_resultant_gradient_pct'])}%；最小合成坡度 {fmt(a['min_resultant_gradient_pct'])}%，在 {a['min_resultant_station']}（超高过渡段外侧车道），需要另做排水处理。
 
 {vc}
 
@@ -246,12 +258,12 @@ def design_note(r):
 
 ## 八、涵洞
 
-- 位置 {c['station']}（虚构地面的低点）；设计洪水频率取 {fmt(c['return_period_years'])} 年一遇（S1 `Table 8.1.2` 对二级公路的规定）。
+- 位置 {c['station']}（中线虚构地面的低点）；设计洪水频率取 {fmt(c['return_period_years'])} 年一遇（S1 `Table 8.1.2` 对二级公路的规定）。
 - 汇水面积 {fmt(c['catchment_km2'])} km²，主沟长 {fmt(c['flow_length_m'])} m，沟床平均坡度 {fmt(c['catchment_slope'])}，径流系数 {fmt(c['runoff_coefficient'])}（均为假定）。
 - 汇流时间 {fmt(c['tc_min'])} min（Kirpich 公式），对应的假定暴雨强度 {fmt(c['intensity_mm_h'])} mm/h；推理公式得设计流量 {fmt(c['Q_m3s'])} m³/s。
 - 钢筋混凝土箱涵净宽 {fmt(c['box_width_m'])} m、净高 {fmt(c['box_height_m'])} m，涵底纵坡 {fmt(c['barrel_slope_pct'])}%，糙率 {fmt(c['manning_n'])}（假定）。
 - 临界水深 {fmt(c['hk_m'])} m（流速 {fmt(c['vk_ms'])} m/s），正常水深 {fmt(c['h0_m'])} m（流速 {fmt(c['v0_ms'])} m/s），属{c['slope_kind']}；按无压流、进口为控制断面计算，涵前水深 {fmt(c['headwater_m'])} m。
-- 涵底高程 {fmt(c['invert_elev_m'])} m（取中线地面高程），该处路基设计高程 {fmt(c['road_elev_m'])} m。
+- 涵底高程 {fmt(c['invert_elev_m'])} m（取中线地面高程），该处路基设计高程 {fmt(c['road_elev_m'])} m；涵洞两侧各 {fmt(c['freeboard_reach_m'])} m 内路基边缘最低点 {fmt(c['lowest_edge_elev_m'])} m（{c['lowest_edge_station']}）。
 
 {check_table(c['checks'])}
 
