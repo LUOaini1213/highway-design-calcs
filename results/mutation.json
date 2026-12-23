@@ -13,10 +13,10 @@
   "tests_collected": 80
  },
  "final": {
-  "total": 60,
-  "killed": 60,
+  "total": 62,
+  "killed": 62,
   "survived": 0,
   "survivors": [],
-  "tests_collected": 82
+  "tests_collected": 84
  }
 }

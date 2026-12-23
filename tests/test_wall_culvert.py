@@ -119,15 +119,24 @@ def test_mild_slope_uses_normal_depth(inputs):
     assert d["v_max"] == pytest.approx(d["vk"])
 
 
+def test_culvert_sits_at_the_low_point_of_the_ground(computed, _inputs):
+    from hwcalc.earthwork import terrain
+    hz, s = computed[0], _inputs["culvert"]["station_m"]
+    ground = [float(terrain(*hz.at(s + d)[:2], _inputs["terrain"])) for d in range(-300, 301)]
+    assert ground.index(min(ground)) == 300
+
+
 def test_culvert_result_block(computed, inputs):
     from hwcalc.run import build_alignment, build_culvert
     c = computed[1]["culvert"]
-    assert c["all_ok"] and c["station"] == "K1+100.000"
-    # freeboard check: road level - invert - headwater
-    assert c["checks"][3]["value"] == pytest.approx(c["road_elev_m"] - c["invert_elev_m"] - c["headwater_m"], abs=0.011)
+    assert c["all_ok"] and c["station"] == "K1+063.000"
+    # freeboard check: lowest roadbed edge nearby - invert - headwater. Vertical curve 2 (R = 4000)
+    # is level at 961.61 + 4000 * 0.0175714 = 1031.9; elevation there 98.636, edge 5 m * 2 % lower
+    assert c["lowest_edge_elev_m"] == pytest.approx(98.536, abs=0.006)
+    assert c["lowest_edge_station"] == "K1+032.000"
+    assert c["checks"][3]["value"] == pytest.approx(c["lowest_edge_elev_m"] - c["invert_elev_m"] - c["headwater_m"], abs=0.011)
     assert c["checks"][1]["limit"] == 0.625          # 0.25 * 2.5 m
     # a 2 m wide box is too small: velocity and headwater checks fail
     inputs["culvert"]["box_width"] = 1.5
-    hz, vt = build_alignment(inputs)[:2]
-    small = build_culvert(inputs, hz, vt)
+    small = build_culvert(inputs, *build_alignment(inputs)[:4])
     assert small["all_ok"] is False and small["checks"][0]["ok"] is False

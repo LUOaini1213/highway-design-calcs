@@ -158,7 +158,9 @@ def test_check_helper_and_labels():
 
 def test_adopted_design_passes_and_reports_expected_values(computed):
     a = computed[1]["alignment"]
-    assert a["all_ok"] and len(a["checks"]) == 28
+    # every check is met except the minimum resultant gradient (S1 clause 8.5.3), see the next test
+    assert len(a["checks"]) == a["checks_total"] == 29 and a["checks_met"] == 28
+    assert [c["name"] for c in a["checks"] if not c["ok"]] == ["最小合成坡度 (%)"] and not a["all_ok"]
     assert a["roadbed_width_m"] == 10.0      # 2*3.5 + 2*0.75 + 2*0.75
     # rotation width = lane + hard shoulder = 4.25 m: 4.25 * 0.075 * 175 = 55.78 m (curve 2),
     # 4.25 * 0.04 * 175 = 29.75 m (curve 1, shortened transition of 55 m)
@@ -179,6 +181,18 @@ def test_adopted_design_passes_and_reports_expected_values(computed):
     assert a["vertical_curves"][0]["kind"] == "凸形"
     # resultant gradient is governed by curve 2: hypot(5.5 %, grade there) < 9.5 %
     assert 5.5 <= a["max_resultant_gradient_pct"] <= 6.2
+
+
+def test_minimum_resultant_gradient(computed, inputs):
+    # curve 2 entry: the outer lane goes from -2 % to +5.5 % over the 70 m from ZH = 1877.363,
+    # so it is level at 1877.363 + 70 * 2/7.5 = 1896.03. Vertical curve 3 (R = 5000) starts at
+    # 1850 - 100.94 = 1749.06 on +2.6625 %: grade at 1896 = 2.6625 - 100 * 146.94/5000 = -0.276 %
+    a = computed[1]["alignment"]
+    assert a["min_resultant_gradient_pct"] == 0.28 and a["min_resultant_station"] == "K1+896.000"
+    # R = 3500 moves the crest back: the flattest place is then the exit of curve 1, 0.59 %
+    inputs["alignment"]["vertical_radii"][2] = 3500
+    b = build_alignment(inputs)[4]
+    assert b["all_ok"] and b["min_resultant_gradient_pct"] == 0.59
 
 
 def _failed(inputs):

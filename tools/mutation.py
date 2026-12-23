@@ -77,9 +77,11 @@ MUTANTS = [
     ("R01 check relation", "hwcalc/__init__.py", "ok = value >= limit if relation == \">=\" else value <= limit", "ok = value >= limit"),
     ("R02 rotation width without shoulder", "hwcalc/run.py", "B_rot = a[\"lane_width_m\"] + a[\"hard_shoulder_m\"]", "B_rot = a[\"lane_width_m\"]"),
     ("R03 widening on the outside", "hwcalc/run.py", "half + (widening if sign < 0 else 0.0)", "half + (widening if sign > 0 else 0.0)"),
-    ("R04 culvert freeboard ignores headwater", "hwcalc/run.py", "R(road - invert - d[\"headwater\"], 2)", "R(road - invert, 2)"),
+    ("R04 culvert freeboard ignores headwater", "hwcalc/run.py", "R(edge - invert - d[\"headwater\"], 2)", "R(edge - invert, 2)"),
     ("R05 same-direction tangent rule used for reverse curves", "hwcalc/run.py", "same = hz.curves[i][\"sign\"] == hz.curves[i + 1][\"sign\"]", "same = True"),
     ("R06 crest and sag limits swapped", "hwcalc/run.py", "lim[\"crest_R_normal\"] if crest else lim[\"sag_R_normal\"]", "lim[\"sag_R_normal\"] if crest else lim[\"crest_R_normal\"]"),
+    ("R07 minimum resultant gradient looks at the inner lane only", "hwcalc/run.py", "a[\"crown_slope\"])[:2])", "a[\"crown_slope\"])[1:2])"),
+    ("R08 freeboard measured at the centre line", "hwcalc/run.py", "vt.elevation(t) - (half + w) * inner", "vt.elevation(t)"),
 ]
 
 
@@ -102,14 +104,17 @@ def main():
     killed, survived = [], []
     for name, rel, old, new in MUTANTS:
         path = ROOT / rel
-        src = path.read_bytes().decode("utf-8")
+        raw = path.read_bytes()
+        src = raw.decode("utf-8").replace("\r\n", "\n")   # Windows checkouts may use CRLF
         if src.count(old) != 1:
             sys.exit(f"{name}: original text occurs {src.count(old)} times in {rel}")
         try:
             path.write_bytes(src.replace(old, new).encode("utf-8"))
             code, _ = run_suite()
         finally:
-            path.write_bytes(src.encode("utf-8"))
+            path.write_bytes(raw)
+        if code not in (0, 1):
+            sys.exit(f"{name}: pytest exit code {code} is not a test result")
         (survived if code == 0 else killed).append(name)
         print(("survived  " if code == 0 else "killed    ") + name, flush=True)
 

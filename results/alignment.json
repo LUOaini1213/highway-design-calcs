@@ -30,6 +30,7 @@
    "YH": "K1+029.415",
    "HZ": "K1+109.415",
    "superelevation_pct": 2.0,
+   "superelevation_reference_pct": 4,
    "se_length_required_m": 29.75,
    "se_length_adopted_m": 55.0,
    "se_rate_inverse": 323.5,
@@ -53,6 +54,7 @@
    "YH": "K2+117.533",
    "HZ": "K2+187.533",
    "superelevation_pct": 5.5,
+   "superelevation_reference_pct": 6,
    "se_length_required_m": 55.78,
    "se_length_adopted_m": 70.0,
    "se_rate_inverse": 219.6,
@@ -119,6 +121,8 @@
   }
  ],
  "max_resultant_gradient_pct": 5.67,
+ "min_resultant_gradient_pct": 0.28,
+ "min_resultant_station": "K1+896.000",
  "checks": [
   {
    "name": "曲线1 圆曲线半径 (m)",
@@ -343,7 +347,17 @@
    "limit": 9.5,
    "ok": true,
    "basis": "S1 表8.5.1"
+  },
+  {
+   "name": "最小合成坡度 (%)",
+   "value": 0.28,
+   "relation": ">=",
+   "limit": 0.5,
+   "ok": false,
+   "basis": "S1 第8.5.3条 (小于该值处须做排水处理)"
   }
  ],
- "all_ok": true
+ "checks_total": 29,
+ "checks_met": 28,
+ "all_ok": false
 }
